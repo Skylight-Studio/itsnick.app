@@ -1,13 +1,14 @@
 # itsnick.app
 
 Personal landing page for Nick Harris. One static HTML file, no framework, no build
-step, no JavaScript. Hosted on Vercel.
+step. The only JavaScript is the visit counter. Hosted on Vercel.
 
 ## Layout
 
 | Path | Purpose |
 | --- | --- |
 | `index.html` | The entire page: markup, inline CSS, and one JSON-LD `@graph` block |
+| `visits.js` | Visit counter (PostHog project 529882, split by `$host`): cookieless, production host only |
 | `robots.txt` | Crawler policy, sitemap and llms.txt pointers |
 | `sitemap.xml` | Single URL; `lastmod` is maintained by hand |
 | `llms.txt` | Plain-text bio and link set for LLM-native discovery |
@@ -74,4 +75,5 @@ deployment with `source: git` actually appears.
 - **The social card** is generated, not hand-drawn. Regenerate it if the portrait
   or the tagline changes, then bump `lastmod` so IndexNow re-pings.
 - **CSP is strict** (`script-src 'self'`). Any inline or third-party script will
-  be blocked until `vercel.json` is updated to match.
+  be blocked until `vercel.json` is updated to match. The visit counter fits inside it
+  because `/ingest/*` is forwarded to PostHog by the rewrites in `vercel.json`.
